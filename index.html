@@ -201,7 +201,7 @@
   <!-- ===================================================================== -->
   <!-- MAIN LUXURY HEADER & NAVIGATION                                       -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-burgundy text-champagne border-b border-champagne/25 shadow-lg transition-all duration-300">
+  <header id="main-header" class="sticky top-0 z-40 bg-burgundy text-champagne border-b border-champagne/25 shadow-lg transition-all duration-300 touch-manipulation select-none">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 lg:h-24">
 
@@ -224,7 +224,7 @@
 
         <!-- Center Official MIREYAAH Brand Identity Logo -->
         <div class="flex justify-center lg:w-1/3">
-          <button onclick="navigateTo('home')" class="group flex flex-col items-center focus:outline-none py-1.5">
+          <button id="header-logo-btn" onclick="navigateTo('home')" class="group flex flex-col items-center focus:outline-none py-1.5">
             <img src="assets/mireyaah-logo.png" alt="MIREYAAH – Timeless Elegance" fetchpriority="high" decoding="async" class="h-14 sm:h-16 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
           </button>
         </div>
@@ -2294,6 +2294,14 @@
       }
 
       const { subtotal, discount, shipping, total } = calculateCartTotals();
+      const pf = state.customerProfile || {};
+      const preName = state.customerUser ? (pf.name || state.customerUser.displayName || '') : '';
+      const preEmail = state.customerUser ? (state.customerUser.email || '') : '';
+      const prePhone = state.customerUser ? (pf.phone || '') : '';
+      const preAddress = state.customerUser ? (pf.address || '') : '';
+      const preCity = state.customerUser ? (pf.city || '') : '';
+      const preState = state.customerUser ? (pf.state || '') : '';
+      const prePin = state.customerUser ? (pf.pin || '') : '';
 
       document.getElementById('checkout-viewport').innerHTML = `
         <div class="mb-8">
@@ -2305,44 +2313,46 @@
           <!-- Left: Customer & Delivery Details -->
           <div class="lg:col-span-7 space-y-6">
             <div class="bg-white p-6 sm:p-8 rounded-3xl border border-burgundy/15 shadow-sm space-y-4">
-              <div class="flex items-center justify-between border-b border-burgundy/10 pb-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-burgundy/10 pb-3">
                 <h3 class="font-serif text-2xl text-charcoal">1. Client & Delivery Address</h3>
-                <span class="text-xs text-burgundy font-medium">Guest & Registered Checkout</span>
+                ${state.customerUser
+                  ? `<span class="text-xs text-emerald-700 font-medium">Signed in as ${escapeHTML(preName || preEmail)}</span>`
+                  : `<button type="button" onclick="openCustomerAccountModal()" class="text-xs text-burgundy underline font-semibold hover:text-darkwine transition">Sign In / Create Account to Auto-Fill</button>`}
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs uppercase tracking-wider text-charcoal/70 mb-1">Full Name *</label>
-                  <input type="text" id="chk-name" required placeholder="e.g. Priya Deshmukh" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
+                  <input type="text" id="chk-name" required value="${escapeHTML(preName)}" placeholder="e.g. Priya Deshmukh" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
                 </div>
                 <div>
                   <label class="block text-xs uppercase tracking-wider text-charcoal/70 mb-1">Mobile Number (India) *</label>
-                  <input type="tel" id="chk-phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
+                  <input type="tel" id="chk-phone" required value="${escapeHTML(prePhone)}" placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs uppercase tracking-wider text-charcoal/70 mb-1">Email Address (For Warranty Certificate) *</label>
-                <input type="email" id="chk-email" required placeholder="priya@example.in" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
+                <input type="email" id="chk-email" required value="${escapeHTML(preEmail)}" placeholder="priya@example.in" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
               </div>
 
               <div>
                 <label class="block text-xs uppercase tracking-wider text-charcoal/70 mb-1">Street Address & Landmark *</label>
-                <input type="text" id="chk-address" required placeholder="Apartment, Building, Street" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
+                <input type="text" id="chk-address" required value="${escapeHTML(preAddress)}" placeholder="Apartment, Building, Street" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label class="block text-xs uppercase tracking-wider text-charcoal/70 mb-1">City *</label>
-                  <input type="text" id="chk-city" required placeholder="Mumbai" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
+                  <input type="text" id="chk-city" required value="${escapeHTML(preCity)}" placeholder="Mumbai" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
                 </div>
                 <div>
                   <label class="block text-xs uppercase tracking-wider text-charcoal/70 mb-1">State *</label>
-                  <input type="text" id="chk-state" required placeholder="Maharashtra" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
+                  <input type="text" id="chk-state" required value="${escapeHTML(preState)}" placeholder="Maharashtra" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
                 </div>
                 <div>
                   <label class="block text-xs uppercase tracking-wider text-charcoal/70 mb-1">PIN Code *</label>
-                  <input type="text" id="chk-pin" required pattern="[0-9]{6}" placeholder="400001" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
+                  <input type="text" id="chk-pin" required pattern="[0-9]{6}" value="${escapeHTML(prePin)}" placeholder="400001" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy" />
                 </div>
               </div>
             </div>
@@ -2435,18 +2445,42 @@
       }
 
       const orderId = generateSecureOrderId();
+      const chkName = document.getElementById('chk-name').value.trim();
+      const chkEmail = document.getElementById('chk-email').value.trim();
+      const chkPhone = document.getElementById('chk-phone').value.trim();
+      const chkStreet = document.getElementById('chk-address').value.trim();
+      const chkCity = document.getElementById('chk-city').value.trim();
+      const chkState = document.getElementById('chk-state').value.trim();
+      const chkPin = document.getElementById('chk-pin').value.trim();
       const newOrder = {
         id: orderId,
         date: new Date().toISOString().split('T')[0],
-        customerName: document.getElementById('chk-name').value.trim(),
-        email: document.getElementById('chk-email').value.trim(),
-        phone: document.getElementById('chk-phone').value.trim(),
-        address: `${document.getElementById('chk-address').value.trim()}, ${document.getElementById('chk-city').value.trim()}, ${document.getElementById('chk-state').value.trim()} - ${document.getElementById('chk-pin').value.trim()}`,
+        customerName: chkName,
+        email: chkEmail,
+        phone: chkPhone,
+        address: `${chkStreet}, ${chkCity}, ${chkState} - ${chkPin}`,
         items: [...state.cart],
         total: total,
         paymentMethod: 'Cash on Delivery (Confirmed)',
         status: 'Confirmed – Preparing Velvet Gift Box'
       };
+      if (state.customerUser?.uid) {
+        newOrder.userId = state.customerUser.uid;
+        state.customerProfile = {
+          name: chkName,
+          phone: chkPhone,
+          address: chkStreet,
+          city: chkCity,
+          state: chkState,
+          pin: chkPin
+        };
+        if (window.MireyaahBackend) {
+          window.MireyaahBackend.saveCustomerProfile(state.customerUser.uid, {
+            ...state.customerProfile,
+            email: state.customerUser.email
+          }).catch(() => {});
+        }
+      }
 
       const cartSnapshot = [...state.cart];
 
@@ -2473,6 +2507,9 @@
         }
       }
 
+      if (state.customerUser?.uid) {
+        state.customerOrders.unshift(newOrder);
+      }
       state.orders.unshift(newOrder);
       state.cart = [];
       state.appliedCoupon = null;
@@ -3548,6 +3585,301 @@
     function closeOrderTrackingModal() {
       document.getElementById('order-tracking-modal').classList.add('hidden');
     }
+
+    // =========================================================================
+    // CUSTOMER LOGIN, REGISTRATION & PRIVATE ACCOUNT MODAL
+    // =========================================================================
+    function openCustomerAccountModal(tab = null) {
+      if (tab) state.customerModalTab = tab;
+      state.customerAuthError = '';
+      renderCustomerAccountModal();
+      document.getElementById('customer-auth-modal').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closeCustomerAccountModal() {
+      document.getElementById('customer-auth-modal').classList.add('hidden');
+    }
+
+    function formatCustomerAuthError(err) {
+      const code = err?.code || '';
+      if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') {
+        return 'Email/Password sign-in is not enabled yet in Firebase Console → Authentication → Sign-in method.';
+      }
+      if (code === 'auth/email-already-in-use') {
+        return 'An account with this email already exists. Please sign in instead.';
+      }
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return 'Invalid email or password. Please verify your details or use Forgot password.';
+      }
+      if (code === 'auth/weak-password') {
+        return 'Password must be at least 6 characters long.';
+      }
+      if (code === 'auth/too-many-requests') {
+        return 'Too many attempts. Please wait a moment before trying again.';
+      }
+      return err?.message || 'Authentication failed. Please try again.';
+    }
+
+    function renderCustomerAccountModal() {
+      const container = document.getElementById('customer-modal-body');
+      if (!container) return;
+
+      if (!state.customerUser) {
+        const isRegister = state.customerModalTab === 'register';
+        container.innerHTML = `
+          <div class="text-center mb-6 pt-2">
+            <img src="assets/mireyaah-monogram-transparent.png" alt="MIREYAAH" class="w-12 h-12 mx-auto mb-2 object-contain bg-burgundy rounded-full p-2" />
+            <span class="text-[11px] tracking-[0.28em] uppercase text-burgundy font-semibold">MIREYAAH PRIVATE CLIENTELE</span>
+            <h3 class="font-serif text-3xl text-charcoal mt-1">${isRegister ? 'Create Your Account' : 'Client Sign In'}</h3>
+            <p class="text-xs text-charcoal/65 mt-1">${isRegister ? 'Save your delivery address, wishlist & track every order.' : 'Access your saved delivery details, wishlist & order history.'}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 p-1 bg-ivory rounded-full border border-burgundy/15 mb-5 text-xs uppercase tracking-wider font-semibold">
+            <button type="button" onclick="state.customerModalTab='signin'; state.customerAuthError=''; renderCustomerAccountModal()" class="py-2 rounded-full transition ${!isRegister ? 'bg-burgundy text-champagne shadow-sm' : 'text-charcoal/70 hover:text-burgundy'}">Sign In</button>
+            <button type="button" onclick="state.customerModalTab='register'; state.customerAuthError=''; renderCustomerAccountModal()" class="py-2 rounded-full transition ${isRegister ? 'bg-burgundy text-champagne shadow-sm' : 'text-charcoal/70 hover:text-burgundy'}">Create Account</button>
+          </div>
+
+          ${isRegister ? `
+            <form onsubmit="handleCustomerRegister(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">Full Name *</label>
+                <input type="text" id="cust-reg-name" required minlength="2" autocomplete="name" placeholder="e.g. Priya Deshmukh" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">Mobile Number *</label>
+                <input type="tel" id="cust-reg-phone" required autocomplete="tel" placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">Email Address *</label>
+                <input type="email" id="cust-reg-email" required autocomplete="email" placeholder="priya@example.in" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">Password (min 6 characters) *</label>
+                <input type="password" id="cust-reg-password" required minlength="6" autocomplete="new-password" placeholder="Create a password" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+              ${state.customerAuthError ? `<div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">${escapeHTML(state.customerAuthError)}</div>` : ''}
+              <button type="submit" id="cust-auth-submit" class="w-full py-3.5 bg-burgundy text-champagne font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-darkwine transition shadow-md">CREATE ACCOUNT</button>
+            </form>
+          ` : `
+            <form onsubmit="handleCustomerLogin(event)" class="space-y-4">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">Email Address *</label>
+                <input type="email" id="cust-login-email" required autocomplete="email" placeholder="priya@example.in" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block text-[11px] uppercase tracking-wider text-charcoal/70">Password *</label>
+                  <button type="button" onclick="handleCustomerPasswordReset()" class="text-[11px] text-burgundy hover:underline">Forgot password?</button>
+                </div>
+                <input type="password" id="cust-login-password" required autocomplete="current-password" placeholder="Enter your password" class="w-full px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+              ${state.customerAuthError ? `<div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">${escapeHTML(state.customerAuthError)}</div>` : ''}
+              <button type="submit" id="cust-auth-submit" class="w-full py-3.5 bg-burgundy text-champagne font-semibold text-xs uppercase tracking-[0.2em] rounded-full hover:bg-darkwine transition shadow-md">SIGN IN</button>
+            </form>
+          `}
+        `;
+        return;
+      }
+
+      const pf = state.customerProfile || {};
+      const displayName = pf.name || state.customerUser.displayName || 'Valued Client';
+      const userOrders = state.customerOrders.length
+        ? state.customerOrders
+        : state.orders.filter(o =>
+            (o.userId && o.userId === state.customerUser.uid) ||
+            (o.email && state.customerUser.email && o.email.toLowerCase() === state.customerUser.email.toLowerCase())
+          );
+
+      container.innerHTML = `
+        <div class="pt-1 pb-4 border-b border-burgundy/10 mb-5 flex flex-wrap items-center justify-between gap-3 pr-6">
+          <div>
+            <span class="text-[10px] tracking-[0.25em] uppercase text-emerald-700 font-semibold">VERIFIED CLIENT ACCOUNT</span>
+            <h3 class="font-serif text-2xl text-charcoal mt-0.5">${escapeHTML(displayName)}</h3>
+            <p class="text-xs text-charcoal/65">${escapeHTML(state.customerUser.email)}</p>
+          </div>
+          <button type="button" onclick="handleCustomerSignOut()" class="px-4 py-2 border border-burgundy/25 text-burgundy text-xs uppercase tracking-wider rounded-full hover:bg-burgundy hover:text-champagne transition">Sign Out</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 bg-ivory rounded-full border border-burgundy/15 mb-5 text-xs uppercase tracking-wider font-semibold">
+          <button type="button" onclick="state.customerAccountTab='profile'; renderCustomerAccountModal()" class="py-2 rounded-full transition ${state.customerAccountTab !== 'orders' ? 'bg-burgundy text-champagne shadow-sm' : 'text-charcoal/70 hover:text-burgundy'}">Profile & Address</button>
+          <button type="button" onclick="state.customerAccountTab='orders'; renderCustomerAccountModal()" class="py-2 rounded-full transition ${state.customerAccountTab === 'orders' ? 'bg-burgundy text-champagne shadow-sm' : 'text-charcoal/70 hover:text-burgundy'}">My Orders (${userOrders.length})</button>
+        </div>
+
+        ${state.customerAccountTab === 'orders' ? `
+          <div class="space-y-3 max-h-80 overflow-y-auto pr-1">
+            ${userOrders.length === 0 ? `
+              <div class="text-center py-8 bg-ivory rounded-2xl border border-burgundy/10">
+                <p class="font-serif text-xl text-charcoal">No orders placed yet</p>
+                <p class="text-xs text-charcoal/65 mt-1 mb-4">Explore our signature women's timepieces.</p>
+                <button type="button" onclick="closeCustomerAccountModal(); selectCategoryAndGo('All Watches')" class="px-5 py-2.5 bg-burgundy text-champagne text-xs uppercase tracking-widest rounded-full hover:bg-darkwine transition">Shop Collection</button>
+              </div>
+            ` : userOrders.map(ord => `
+              <div class="p-4 rounded-2xl bg-ivory border border-burgundy/15 space-y-2 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-burgundy">${escapeHTML(ord.id)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-medium">${escapeHTML(ord.status)}</span>
+                </div>
+                <p class="text-charcoal/70">${escapeHTML(ord.date || '')} • ${(ord.items || []).map(i => `${escapeHTML(i.name)} × ${i.qty}`).join(', ')}</p>
+                <div class="flex items-center justify-between pt-1 border-t border-burgundy/10">
+                  <span class="font-semibold text-burgundy text-sm">${formatINR(ord.total)}</span>
+                  <button type="button" onclick="closeCustomerAccountModal(); openOrderTrackingModal(); document.getElementById('tracking-order-input').value='${escapeHTML(ord.id)}'; lookupOrderTracking()" class="text-burgundy underline font-medium">Track Dispatch</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <form onsubmit="handleCustomerProfileSave(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">Full Name *</label>
+                <input type="text" id="cust-prof-name" required value="${escapeHTML(displayName === 'Valued Client' ? '' : displayName)}" class="w-full px-3.5 py-2 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">Mobile Number</label>
+                <input type="tel" id="cust-prof-phone" value="${escapeHTML(pf.phone || '')}" placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">Street Address</label>
+              <input type="text" id="cust-prof-address" value="${escapeHTML(pf.address || '')}" placeholder="Apartment, Building, Street" class="w-full px-3.5 py-2 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">City</label>
+                <input type="text" id="cust-prof-city" value="${escapeHTML(pf.city || '')}" placeholder="Mumbai" class="w-full px-3.5 py-2 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">State</label>
+                <input type="text" id="cust-prof-state" value="${escapeHTML(pf.state || '')}" placeholder="Maharashtra" class="w-full px-3.5 py-2 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal/70 mb-1">PIN Code</label>
+                <input type="text" id="cust-prof-pin" pattern="[0-9]{6}" value="${escapeHTML(pf.pin || '')}" placeholder="400001" class="w-full px-3.5 py-2 bg-ivory border border-burgundy/20 rounded-xl text-sm text-charcoal focus:outline-none focus:border-burgundy" />
+              </div>
+            </div>
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="closeCustomerAccountModal(); toggleWishlistDrawer()" class="text-xs text-burgundy underline font-medium">Saved Wishlist (${state.wishlist.length})</button>
+              <button type="submit" class="px-6 py-2.5 bg-burgundy text-champagne font-semibold text-xs uppercase tracking-widest rounded-full hover:bg-darkwine transition">Save Profile</button>
+            </div>
+          </form>
+        `}
+      `;
+    }
+
+    async function handleCustomerLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('cust-login-email').value.trim();
+      const password = document.getElementById('cust-login-password').value;
+      const btn = document.getElementById('cust-auth-submit');
+      if (btn) { btn.disabled = true; btn.textContent = 'SIGNING IN...'; }
+      try {
+        if (!window.MireyaahBackend) throw new Error('Backend is still loading. Please try again.');
+        state.customerAuthError = '';
+        await window.MireyaahBackend.signInCustomer(email, password);
+        showToast('Welcome back to MIREYAAH.');
+        closeCustomerAccountModal();
+        if (!document.getElementById('view-checkout').classList.contains('hidden')) {
+          renderCheckoutView();
+        }
+      } catch (err) {
+        state.customerAuthError = formatCustomerAuthError(err);
+        renderCustomerAccountModal();
+      }
+    }
+
+    async function handleCustomerRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-reg-name').value.trim();
+      const phone = document.getElementById('cust-reg-phone').value.trim();
+      const email = document.getElementById('cust-reg-email').value.trim();
+      const password = document.getElementById('cust-reg-password').value;
+      const btn = document.getElementById('cust-auth-submit');
+      if (btn) { btn.disabled = true; btn.textContent = 'CREATING ACCOUNT...'; }
+      try {
+        if (!window.MireyaahBackend) throw new Error('Backend is still loading. Please try again.');
+        state.customerAuthError = '';
+        state.customerProfile = { ...state.customerProfile, name, phone };
+        saveState();
+        await window.MireyaahBackend.registerCustomer(name, phone, email, password);
+        showToast(`Welcome to MIREYAAH, ${name}!`);
+        closeCustomerAccountModal();
+        if (!document.getElementById('view-checkout').classList.contains('hidden')) {
+          renderCheckoutView();
+        }
+      } catch (err) {
+        state.customerAuthError = formatCustomerAuthError(err);
+        renderCustomerAccountModal();
+      }
+    }
+
+    async function handleCustomerPasswordReset() {
+      const email = document.getElementById('cust-login-email')?.value.trim();
+      if (!email) {
+        state.customerAuthError = 'Enter your email address first, then tap Forgot password.';
+        renderCustomerAccountModal();
+        return;
+      }
+      try {
+        if (!window.MireyaahBackend) throw new Error('Backend is still loading.');
+        await window.MireyaahBackend.sendPasswordReset(email);
+        state.customerAuthError = '';
+        showToast(`Password reset email sent to ${email} (if registered).`);
+      } catch (err) {
+        state.customerAuthError = formatCustomerAuthError(err);
+        renderCustomerAccountModal();
+      }
+    }
+
+    async function handleCustomerProfileSave(e) {
+      e.preventDefault();
+      if (!state.customerUser) return;
+      state.customerProfile = {
+        name: document.getElementById('cust-prof-name').value.trim(),
+        phone: document.getElementById('cust-prof-phone').value.trim(),
+        address: document.getElementById('cust-prof-address').value.trim(),
+        city: document.getElementById('cust-prof-city').value.trim(),
+        state: document.getElementById('cust-prof-state').value.trim(),
+        pin: document.getElementById('cust-prof-pin').value.trim()
+      };
+      saveState();
+      renderStorefrontChrome();
+      if (window.MireyaahBackend) {
+        try {
+          await window.MireyaahBackend.saveCustomerProfile(state.customerUser.uid, {
+            ...state.customerProfile,
+            email: state.customerUser.email
+          });
+        } catch (err) {
+          console.warn('Customer profile cloud save:', err?.code || err?.message);
+        }
+      }
+      if (!document.getElementById('view-checkout').classList.contains('hidden')) {
+        renderCheckoutView();
+      }
+      showToast('Profile & delivery address saved.');
+      renderCustomerAccountModal();
+    }
+
+    async function handleCustomerSignOut() {
+      if (window.MireyaahBackend) {
+        try {
+          await window.MireyaahBackend.signOutCustomer();
+        } catch (err) {
+          console.warn('Customer sign-out:', err);
+        }
+      }
+      state.customerUser = null;
+      state.customerOrders = [];
+      state.firebaseUser = null;
+      state.isAdminAuthenticated = false;
+      renderStorefrontChrome();
+      showToast('Signed out of your MIREYAAH account.');
+      closeCustomerAccountModal();
+      if (!document.getElementById('view-checkout').classList.contains('hidden')) {
+        renderCheckoutView();
+      }
+    }
     async function lookupOrderTracking() {
       const id = document.getElementById('tracking-order-input').value.trim().toUpperCase();
       const box = document.getElementById('tracking-result-box');
@@ -3644,7 +3976,7 @@
     });
     window.addEventListener('load', refreshIcons);
 
-    // Secret keyboard shortcut (Ctrl + Alt + A) & hash route (#admin) for Admin access
+    // Secret keyboard shortcut (Ctrl + Alt + A), hash route (#admin) & 10-tap header trigger for Admin access
     window.addEventListener('hashchange', checkAdminRoute);
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) {
@@ -3652,6 +3984,28 @@
         openAdminPortal();
       }
     });
+
+    (function initHeaderAdminTapTrigger() {
+      const header = document.getElementById('main-header');
+      if (!header) return;
+      let headerTapCount = 0;
+      let headerTapResetTimer = null;
+      header.addEventListener('click', (e) => {
+        if (e.target.closest('#mobile-menu')) return;
+        const btn = e.target.closest('button, a, input');
+        if (btn && btn.id !== 'header-logo-btn') return;
+        headerTapCount += 1;
+        if (headerTapResetTimer) clearTimeout(headerTapResetTimer);
+        if (headerTapCount >= 10) {
+          headerTapCount = 0;
+          openAdminPortal();
+          return;
+        }
+        headerTapResetTimer = setTimeout(() => {
+          headerTapCount = 0;
+        }, 2000);
+      });
+    })();
 
     // Real-time Cross-Tab Sync between Admin tab and Storefront tabs
     window.addEventListener('storage', (e) => {
@@ -3686,12 +4040,13 @@
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
     import {
-      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
-      setPersistence, browserSessionPersistence, sendPasswordResetEmail
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile,
+      signOut, onAuthStateChanged, setPersistence, browserLocalPersistence,
+      browserSessionPersistence, sendPasswordResetEmail
     } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
     import {
       getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
-      writeBatch, serverTimestamp
+      query, where, writeBatch, serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
     const firebaseConfig = {
@@ -3724,8 +4079,8 @@
       }
     }, 600);
 
-    // Restrict admin session lifetime to current browser tab/session
-    setPersistence(auth, browserSessionPersistence).catch((err) => {
+    // Customer sessions stay signed in across visits; Admin signInAdmin explicitly uses browserSessionPersistence
+    setPersistence(auth, browserLocalPersistence).catch((err) => {
       console.warn('Auth persistence setup:', err?.code || err?.message);
     });
 
@@ -3838,25 +4193,76 @@
 
     loadStorefrontFromFirestore(false);
 
+    async function loadCustomerAccountFromFirestore(uid, fallbackUser = null) {
+      try {
+        const [profSnap, ordersSnap] = await Promise.all([
+          getDoc(doc(db, 'customers', uid)),
+          getDocs(query(collection(db, 'orders'), where('userId', '==', uid))).catch(() => null)
+        ]);
+        if (profSnap && profSnap.exists()) {
+          const d = profSnap.data();
+          state.customerProfile = {
+            name: d.name || fallbackUser?.displayName || '',
+            phone: d.phone || '',
+            address: d.address || '',
+            city: d.city || '',
+            state: d.state || '',
+            pin: d.pin || ''
+          };
+          if (Array.isArray(d.wishlist) && d.wishlist.length > 0) {
+            state.wishlist = Array.from(new Set([...state.wishlist, ...d.wishlist]));
+            updateHeaderBadges();
+          }
+          saveState();
+        } else if (fallbackUser?.displayName && !state.customerProfile.name) {
+          state.customerProfile = { ...state.customerProfile, name: fallbackUser.displayName };
+          saveState();
+        }
+        if (ordersSnap && !ordersSnap.empty) {
+          state.customerOrders = ordersSnap.docs
+            .map(d => d.data())
+            .sort((a, b) => {
+              const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : (Date.parse(a.date) || 0);
+              const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : (Date.parse(b.date) || 0);
+              return tb - ta;
+            });
+        } else {
+          state.customerOrders = [];
+        }
+      } catch (err) {
+        console.warn('Customer profile fetch fallback:', err?.code || err?.message);
+      }
+    }
+
     onAuthStateChanged(auth, async (user) => {
       if (user) {
+        state.customerUser = {
+          uid: user.uid,
+          email: user.email || '',
+          displayName: user.displayName || ''
+        };
         const authorized = await verifyAdminAuthorization(user);
-        if (!authorized) {
-          await signOut(auth).catch(() => {});
+        if (authorized) {
+          state.firebaseUser = { uid: user.uid, email: user.email };
+          state.isAdminAuthenticated = true;
+          await loadStorefrontFromFirestore(true);
+          await loadAdminOrdersFromFirestore();
+        } else {
           state.firebaseUser = null;
           state.isAdminAuthenticated = false;
-          refreshActiveView();
-          return;
         }
-        state.firebaseUser = { uid: user.uid, email: user.email };
-        state.isAdminAuthenticated = true;
-        await loadStorefrontFromFirestore(true);
-        await loadAdminOrdersFromFirestore();
+        await loadCustomerAccountFromFirestore(user.uid, user);
       } else {
         state.firebaseUser = null;
         state.isAdminAuthenticated = false;
+        state.customerUser = null;
+        state.customerOrders = [];
       }
       refreshActiveView();
+      const modal = document.getElementById('customer-auth-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        renderCustomerAccountModal();
+      }
     });
 
     window.MireyaahBackend = {
@@ -3865,8 +4271,9 @@
       db,
 
       async syncAll(includeOrders = false) {
-        await loadStorefrontFromFirestore(Boolean(auth.currentUser));
-        if (includeOrders && auth.currentUser) {
+        const isAdmin = Boolean(state.isAdminAuthenticated && auth.currentUser);
+        await loadStorefrontFromFirestore(isAdmin);
+        if (includeOrders && isAdmin) {
           await loadAdminOrdersFromFirestore();
         }
       },
@@ -3881,7 +4288,44 @@
         }
       },
 
+      async registerCustomer(name, phone, email, password) {
+        await setPersistence(auth, browserLocalPersistence);
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        if (name) {
+          await updateProfile(cred.user, { displayName: name }).catch(() => {});
+        }
+        await setDoc(doc(db, 'customers', cred.user.uid), {
+          uid: cred.user.uid,
+          name,
+          phone,
+          email: cred.user.email,
+          wishlist: state.wishlist,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        }, { merge: true }).catch(() => {});
+        return cred.user;
+      },
+
+      async signInCustomer(email, password) {
+        await setPersistence(auth, browserLocalPersistence);
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        return cred.user;
+      },
+
+      async signOutCustomer() {
+        await signOut(auth);
+      },
+
+      async saveCustomerProfile(uid, profile) {
+        await setDoc(doc(db, 'customers', uid), {
+          ...profile,
+          uid,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      },
+
       async signInAdmin(email, password) {
+        await setPersistence(auth, browserSessionPersistence);
         const cred = await signInWithEmailAndPassword(auth, email, password);
         const authorized = await verifyAdminAuthorization(cred.user);
         if (!authorized) {
