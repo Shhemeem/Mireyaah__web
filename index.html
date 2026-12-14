@@ -7,23 +7,16 @@
   <meta name="description" content="Discover the art of timeless elegance with MIREYAAH luxury women's wristwatches. Crafted for the woman who defines her own time." />
   <link rel="icon" type="image/png" href="assets/mireyaah-monogram.png" />
 
-  <!-- Resource Hints & Critical Preloads -->
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
-  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
-  <link rel="preload" as="image" href="assets/mireyaah-logo.png" />
-
   <!-- Google Fonts: Cormorant Garamond, Cinzel, and Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Lucide Icons (deferred so HTML parses & paints immediately) -->
-  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Tailwind Configuration with MIREYAAH Brand Tokens (Sampled from Official Logo) -->
   <script>
@@ -116,6 +109,14 @@
       animation: slowZoom 18s ease-in-out infinite alternate;
     }
 
+    @keyframes preloaderSafetyHide {
+      to { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+
+    #luxury-preloader {
+      animation: preloaderSafetyHide 0.5s ease 2.2s forwards;
+    }
+
     .gold-shimmer-text {
       background: linear-gradient(90deg, #D4A37D 0%, #FFF1E9 50%, #ECC8AA 100%);
       background-size: 200% auto;
@@ -182,12 +183,12 @@
   <!-- ===================================================================== -->
   <!-- LUXURY CINEMATIC PRELOADER                                            -->
   <!-- ===================================================================== -->
-  <div id="luxury-preloader" class="fixed inset-0 z-[100] bg-burgundy flex flex-col items-center justify-center transition-opacity duration-300">
+  <div id="luxury-preloader" class="fixed inset-0 z-[100] bg-burgundy flex flex-col items-center justify-center transition-opacity duration-700">
     <div class="w-56 sm:w-64 flex items-center justify-center mb-4">
-      <img src="assets/mireyaah-logo.png" alt="MIREYAAH – Timeless Elegance" fetchpriority="high" decoding="async" class="w-full h-auto object-contain" />
+      <img src="assets/mireyaah-logo.png" alt="MIREYAAH – Timeless Elegance" class="w-full h-auto object-contain" />
     </div>
     <div class="w-40 h-[1px] bg-champagne/20 overflow-hidden rounded-full">
-      <div id="preloader-bar" class="h-full bg-champagne w-0 transition-all duration-150"></div>
+      <div id="preloader-bar" class="h-full bg-champagne w-0 transition-all duration-1000"></div>
     </div>
   </div>
 
@@ -275,7 +276,7 @@
     <!-- Mobile Navigation Drawer (Synced with Admin Categories) -->
     <div id="mobile-menu" class="hidden lg:hidden bg-darkwine border-t border-champagne/20 px-6 py-6 space-y-4">
       <div id="mobile-category-nav" class="grid grid-cols-2 gap-3 text-xs tracking-[0.16em] uppercase">
-        <button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">Boutique Home</button>
+        <button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">Store Home</button>
         <button onclick="selectCategoryAndGo('All Watches'); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">All Watches</button>
         <button onclick="navigateTo('editorial'); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">Brand Story</button>
         <button onclick="openOrderTrackingModal(); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">Track Order</button>
@@ -289,7 +290,7 @@
   <main id="app-viewport" class="min-h-screen">
 
     <!-- =================================================================== -->
-    <!-- VIEW 1: LUXURY BOUTIQUE HOMEPAGE                                    -->
+    <!-- VIEW 1: LUXURY WATCH STORE HOMEPAGE                                 -->
     <!-- =================================================================== -->
     <section id="view-home" class="block">
 
@@ -728,7 +729,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- LUXURY BOUTIQUE FOOTER                                                -->
+  <!-- LUXURY WATCH STORE FOOTER                                             -->
   <!-- ===================================================================== -->
   <footer class="bg-darkwine text-champagne border-t border-champagne/20">
     <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
@@ -747,7 +748,7 @@
           <div class="pt-3">
             <p class="text-[10px] tracking-[0.22em] uppercase text-champagne/75 mb-2.5">Follow MIREYAAH</p>
             <div id="footer-social-links" class="flex items-center gap-2.5">
-              <a href="https://www.instagram.com/mireyaah.co?fqnt=a250dXNhejhsbzlt" title="Instagram" class="w-9 h-9 rounded-full border border-champagne/35 text-champagne hover:bg-champagne hover:text-darkwine flex items-center justify-center transition">
+              <a href="https://www.instagram.com/mireyaah.co?fqnt=a250dXNhejhsbzlt" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-9 h-9 rounded-full border border-champagne/35 text-champagne hover:bg-champagne hover:text-darkwine flex items-center justify-center transition">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
               </a>
               <a href="https://facebook.com/mireyaahwatches" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-9 h-9 rounded-full border border-champagne/35 text-champagne hover:bg-champagne hover:text-darkwine flex items-center justify-center transition">
@@ -817,7 +818,7 @@
     <div class="px-6 py-5 bg-burgundy text-champagne flex items-center justify-between border-b border-champagne/20">
       <div class="flex items-center gap-2.5">
         <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-        <h3 class="font-display text-lg tracking-widest">YOUR BOUTIQUE BAG</h3>
+        <h3 class="font-display text-lg tracking-widest">YOUR SHOPPING BAG</h3>
       </div>
       <button onclick="toggleCartDrawer()" class="p-1.5 hover:bg-darkwine rounded-full transition">
         <i data-lucide="x" class="w-5 h-5"></i>
@@ -985,9 +986,21 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- ADMIN COMPLETE ORDER DETAILS & OPERATIONS MODAL                       -->
+  <!-- ===================================================================== -->
+  <div id="admin-order-modal" class="fixed inset-0 z-[60] hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-charcoal rounded-3xl max-w-3xl w-full p-6 sm:p-8 border border-burgundy/20 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="adminCloseOrderDetailModal()" class="sticky top-0 float-right text-charcoal/60 hover:text-burgundy p-1.5 rounded-full bg-ivory/90 border border-burgundy/15" aria-label="Close Order Details">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="admin-order-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- FLOATING WHATSAPP CONCIERGE BUTTON                                    -->
   <!-- ===================================================================== -->
-  <a id="floating-whatsapp-btn" href="https://wa.me/919800000000" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat with MIREYAAH Concierge on WhatsApp" class="fixed bottom-6 left-5 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-darkwine text-champagne border border-champagne/45 shadow-2xl hover:bg-burgundy hover:scale-105 transition-all duration-300 text-xs tracking-wider uppercase font-medium">
+  <a id="floating-whatsapp-btn" href="https://walink.me/84w2ot" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat with MIREYAAH Concierge on WhatsApp" class="fixed bottom-6 left-5 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-darkwine text-champagne border border-champagne/45 shadow-2xl hover:bg-burgundy hover:scale-105 transition-all duration-300 text-xs tracking-wider uppercase font-medium">
     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.16 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zM12.07 21.85h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.87 9.87 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.91 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"></path></svg>
     <span class="hidden sm:inline">WhatsApp</span>
   </a>
@@ -1249,7 +1262,7 @@
     ];
 
     const DEFAULT_COUPONS = [
-      { code: 'MIREYAAH10', discountPercent: 10, description: '10% Boutique Privilege', active: true },
+      { code: 'MIREYAAH10', discountPercent: 10, description: '10% Store Privilege', active: true },
       { code: 'FESTIVE15', discountPercent: 15, description: '15% Festive Celebration Edit', active: true },
       { code: 'ROYAL20', discountPercent: 20, description: '20% VIP Private Salon', active: true }
     ];
@@ -1289,7 +1302,7 @@
     const DEFAULT_PRIVILEGES = [
       {
         id: 'PRIV-DEFAULT',
-        badge: 'EXCLUSIVE BOUTIQUE PRIVILEGE',
+        badge: 'EXCLUSIVE WATCH STORE PRIVILEGE',
         title: 'Complimentary Velvet Travel Case & 10% First Order Privilege',
         description: 'Receive a hand-stitched burgundy velvet watch roll with every timepiece order above ₹15,000, plus an instant 10% privilege at checkout.',
         codeLabel: 'PRIVILEGE CODE',
@@ -1298,43 +1311,58 @@
     ];
 
     const DEFAULT_SOCIALS = {
-      instagram: 'https://instagram.com/mireyaahwatches',
+      instagram: 'https://www.instagram.com/mireyaah.co?fqnt=a250dXNhejhsbzlt',
       facebook: 'https://facebook.com/mireyaahwatches',
       x: 'https://x.com/mireyaahwatches',
-      whatsapp: 'https://wa.me/919800000000'
+      whatsapp: 'https://walink.me/84w2ot'
     };
+
+    function safeReadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (parsed === null || parsed === undefined) return fallback;
+        if (Array.isArray(fallback) && !Array.isArray(parsed)) return fallback;
+        if (typeof fallback === 'object' && !Array.isArray(fallback) && (typeof parsed !== 'object' || Array.isArray(parsed))) return fallback;
+        return parsed;
+      } catch (err) {
+        console.warn(`Resetting corrupted storage key ${key}:`, err);
+        return fallback;
+      }
+    }
 
     // APPLICATION STATE
     let state = {
-      watches: JSON.parse(localStorage.getItem('mireyaah_watches')) || DEFAULT_WATCHES,
-      categories: JSON.parse(localStorage.getItem('mireyaah_categories')) || DEFAULT_CATEGORIES,
-      coupons: JSON.parse(localStorage.getItem('mireyaah_coupons')) || DEFAULT_COUPONS,
-      orders: JSON.parse(localStorage.getItem('mireyaah_orders')) || DEFAULT_ORDERS,
-      reviews: JSON.parse(localStorage.getItem('mireyaah_reviews')) || DEFAULT_REVIEWS,
-      banner: JSON.parse(localStorage.getItem('mireyaah_banner')) || {
+      watches: safeReadStorage('mireyaah_watches', DEFAULT_WATCHES),
+      categories: safeReadStorage('mireyaah_categories', DEFAULT_CATEGORIES),
+      coupons: safeReadStorage('mireyaah_coupons', DEFAULT_COUPONS),
+      orders: safeReadStorage('mireyaah_orders', DEFAULT_ORDERS),
+      reviews: safeReadStorage('mireyaah_reviews', DEFAULT_REVIEWS),
+      banner: safeReadStorage('mireyaah_banner', {
         headline: 'TIME IS YOUR MOST BEAUTIFUL ACCESSORY.',
         subtext: 'Discover the art of timeless elegance with watches designed to complement every moment, every occasion and every version of you.',
         announcement: 'COMPLIMENTARY EXPRESS SHIPPING ACROSS INDIA • USE CODE MIREYAAH10 FOR 10% PRIVILEGE'
-      },
-      privileges: JSON.parse(localStorage.getItem('mireyaah_privileges')) || DEFAULT_PRIVILEGES,
-      socials: JSON.parse(localStorage.getItem('mireyaah_socials')) || { ...DEFAULT_SOCIALS },
-      cart: JSON.parse(localStorage.getItem('mireyaah_cart')) || [],
-      wishlist: JSON.parse(localStorage.getItem('mireyaah_wishlist')) || ['MIR-002'],
-      recentlyViewed: JSON.parse(localStorage.getItem('mireyaah_recent')) || [],
+      }),
+      privileges: safeReadStorage('mireyaah_privileges', DEFAULT_PRIVILEGES),
+      socials: safeReadStorage('mireyaah_socials', { ...DEFAULT_SOCIALS }),
+      cart: safeReadStorage('mireyaah_cart', []),
+      wishlist: safeReadStorage('mireyaah_wishlist', ['MIR-002']),
+      recentlyViewed: safeReadStorage('mireyaah_recent', []),
       appliedCoupon: null,
       selectedCategory: 'All Watches',
       activeWatchId: null,
       isAdminAuthenticated: false,
       firebaseUser: null,
       customerUser: null,
-      customerProfile: JSON.parse(localStorage.getItem('mireyaah_customer_profile')) || {
+      customerProfile: safeReadStorage('mireyaah_customer_profile', {
         name: '',
         phone: '',
         address: '',
         city: '',
         state: '',
         pin: ''
-      },
+      }),
       customerOrders: [],
       customerModalTab: 'signin',
       customerAccountTab: 'profile',
@@ -1344,12 +1372,48 @@
       adminLockoutUntil: 0,
       adminAuthError: '',
       adminTab: 'overview',
-      adminPendingImages: []
+      adminPendingImages: [],
+      adminOrderSearch: '',
+      adminOrderFilter: 'ALL',
+      adminActiveOrderId: null,
+      adminConfirmDeleteOrderId: null
     };
+
+    function safeSetStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        console.warn(`Storage write skipped for ${key}:`, err?.name || err);
+      }
+    }
 
     if (typeof state.banner?.announcement === 'string' && state.banner.announcement.toUpperCase().includes('INSURED SHIPPING')) {
       state.banner.announcement = state.banner.announcement.replace(/INSURED\s+SHIPPING/gi, 'EXPRESS SHIPPING');
-      localStorage.setItem('mireyaah_banner', JSON.stringify(state.banner));
+      safeSetStorage('mireyaah_banner', state.banner);
+    }
+
+    if (state.socials) {
+      let socialsMigrated = false;
+      if (state.socials.instagram === 'https://instagram.com/mireyaahwatches') {
+        state.socials.instagram = DEFAULT_SOCIALS.instagram;
+        socialsMigrated = true;
+      }
+      if (state.socials.whatsapp === 'https://wa.me/919800000000') {
+        state.socials.whatsapp = DEFAULT_SOCIALS.whatsapp;
+        socialsMigrated = true;
+      }
+      if (socialsMigrated) safeSetStorage('mireyaah_socials', state.socials);
+    }
+
+    if (Array.isArray(state.privileges)) {
+      let privMigrated = false;
+      state.privileges.forEach(p => {
+        if (p && p.badge === 'EXCLUSIVE BOUTIQUE PRIVILEGE') {
+          p.badge = 'EXCLUSIVE WATCH STORE PRIVILEGE';
+          privMigrated = true;
+        }
+      });
+      if (privMigrated) safeSetStorage('mireyaah_privileges', state.privileges);
     }
 
     const ADMIN_SESSION_TIMEOUT_MS = 30 * 60 * 1000;
@@ -1446,7 +1510,7 @@
       const mobileNav = document.getElementById('mobile-category-nav');
       if (mobileNav) {
         mobileNav.innerHTML = [
-          `<button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">Boutique Home</button>`,
+          `<button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">Store Home</button>`,
           ...state.categories.map(cat => `<button onclick="selectCategoryAndGo('${escapeHTML(cat)}'); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">${escapeHTML(cat)}</button>`),
           `<button onclick="navigateTo('editorial'); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">Brand Story</button>`,
           `<button onclick="openOrderTrackingModal(); toggleMobileMenu()" class="text-left py-2 border-b border-champagne/10">Track Order</button>`,
@@ -1761,7 +1825,7 @@
       document.getElementById('home-new-arrivals-grid').innerHTML = newArrivals.map(createProductCardHTML).join('');
       document.getElementById('home-bestsellers-grid').innerHTML = bestsellers.map(createProductCardHTML).join('');
 
-      // Dynamic Exclusive Boutique Privilege Section
+      // Dynamic Exclusive Watch Store Privilege Section
       const privWrapper = document.getElementById('privilege-section-wrapper');
       const privContainer = document.getElementById('privilege-cards-container');
       if (privWrapper && privContainer) {
@@ -1776,7 +1840,7 @@
               <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div class="max-w-xl">
                   <span class="inline-block px-3.5 py-1 rounded-full bg-champagne/15 border border-champagne/40 text-champagne text-[11px] tracking-[0.25em] uppercase mb-4">
-                    ${escapeHTML(p.badge || 'EXCLUSIVE BOUTIQUE PRIVILEGE')}
+                    ${escapeHTML(p.badge || 'EXCLUSIVE WATCH STORE PRIVILEGE')}
                   </span>
                   <h3 class="font-serif text-3xl sm:text-4xl text-ivory mb-3">${escapeHTML(p.title)}</h3>
                   <p class="text-softbeige/80 text-sm leading-relaxed">
@@ -2173,7 +2237,7 @@
           items: [{ item_id: watch.sku, item_name: watch.name, item_variant: chosenVariant, price: watch.sellingPrice, quantity: qty }]
         });
       }
-      showToast(`${watch.name} added to your boutique bag.`);
+      showToast(`${watch.name} added to your shopping bag.`);
       if (openDrawer) {
         openCartDrawer();
       }
@@ -2252,7 +2316,7 @@
         listEl.innerHTML = `
           <div class="text-center py-20">
             <i data-lucide="shopping-bag" class="w-12 h-12 text-burgundy/30 mx-auto mb-3"></i>
-            <p class="font-serif text-2xl text-charcoal">Your boutique bag is empty</p>
+            <p class="font-serif text-2xl text-charcoal">Your shopping bag is empty</p>
             <p class="text-xs text-charcoal/60 mt-1 mb-6">Explore our signature gold, rose gold, and mother-of-pearl timepieces.</p>
             <button onclick="toggleCartDrawer(); selectCategoryAndGo('All Watches')" class="px-6 py-3 bg-burgundy text-champagne font-semibold text-xs uppercase tracking-widest rounded-full hover:bg-darkwine transition">Discover Watches</button>
           </div>
@@ -2381,7 +2445,7 @@
       if (state.cart.length === 0) {
         document.getElementById('checkout-viewport').innerHTML = `
           <div class="text-center py-20">
-            <h2 class="font-serif text-3xl text-charcoal mb-3">Your Boutique Bag is Empty</h2>
+            <h2 class="font-serif text-3xl text-charcoal mb-3">Your Shopping Bag is Empty</h2>
             <button onclick="selectCategoryAndGo('All Watches')" class="px-6 py-3 bg-burgundy text-champagne font-semibold text-xs uppercase tracking-widest rounded-full hover:bg-darkwine transition">Return to Collection</button>
           </div>
         `;
@@ -2400,7 +2464,7 @@
 
       document.getElementById('checkout-viewport').innerHTML = `
         <div class="mb-8">
-          <span class="text-xs tracking-[0.25em] uppercase text-burgundy font-semibold">SECURE BOUTIQUE CHECKOUT</span>
+          <span class="text-xs tracking-[0.25em] uppercase text-burgundy font-semibold">SECURE WATCH STORE CHECKOUT</span>
           <h1 class="font-serif text-3xl sm:text-4xl text-charcoal mt-1">Complete Your Acquisition</h1>
         </div>
 
@@ -2509,7 +2573,7 @@
               </div>
 
               <button type="submit" class="w-full py-4 bg-burgundy text-champagne text-xs font-semibold tracking-[0.22em] uppercase rounded-full hover:bg-darkwine transition shadow-lg">
-                PLACE BOUTIQUE ORDER
+                PLACE ORDER
               </button>
             </div>
           </div>
@@ -2619,7 +2683,7 @@
           <span class="text-xs tracking-[0.28em] uppercase text-burgundy font-semibold">ACQUISITION CONFIRMED</span>
           <h2 class="font-serif text-4xl text-charcoal">Thank You, ${escapeHTML(newOrder.customerName)}</h2>
           <p class="text-sm text-charcoal/75">Your MIREYAAH timepiece reservation is confirmed. Your digital warranty certificate and dispatch details have been assigned to <strong class="text-burgundy">${escapeHTML(newOrder.id)}</strong>.</p>
-          <p class="text-[11px] text-burgundy/75">${syncedToCloud ? 'Recorded in MIREYAAH Cloud Ledger (Firebase Firestore).' : 'Saved in local boutique session.'}</p>
+          <p class="text-[11px] text-burgundy/75">${syncedToCloud ? 'Recorded in MIREYAAH Cloud Ledger (Firebase Firestore).' : 'Saved in local watch store session.'}</p>
           <div class="p-4 bg-ivory rounded-2xl text-xs text-left space-y-1.5 border border-burgundy/15 text-charcoal/85">
             <p><strong class="text-burgundy">Order Reference:</strong> ${escapeHTML(newOrder.id)}</p>
             <p><strong class="text-burgundy">Payment Mode:</strong> ${escapeHTML(newOrder.paymentMethod)}</p>
@@ -2627,7 +2691,7 @@
             <p><strong class="text-burgundy">Delivery Destination:</strong> ${escapeHTML(newOrder.address)}</p>
           </div>
           <div class="pt-4 flex justify-center gap-4">
-            <button onclick="navigateTo('home')" class="px-7 py-3 bg-burgundy text-champagne font-semibold text-xs uppercase tracking-widest rounded-full hover:bg-darkwine transition">Return to Boutique</button>
+            <button onclick="navigateTo('home')" class="px-7 py-3 bg-burgundy text-champagne font-semibold text-xs uppercase tracking-widest rounded-full hover:bg-darkwine transition">Return to Watch Store</button>
           </div>
         </div>
       `;
@@ -2734,7 +2798,7 @@
         tabContainer.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
             <div class="bg-white p-6 rounded-2xl border border-burgundy/15 shadow-sm">
-              <p class="text-xs uppercase tracking-wider text-charcoal/60">Gross Boutique Revenue</p>
+              <p class="text-xs uppercase tracking-wider text-charcoal/60">Gross Store Revenue</p>
               <p class="font-serif text-3xl text-burgundy font-semibold mt-1">${formatINR(totalRevenue)}</p>
               <p class="text-xs text-emerald-700 mt-2">Verified Indian Rupee Ledger</p>
             </div>
@@ -2924,41 +2988,83 @@
 
       // TAB 4: ORDERS & CUSTOMERS
       if (state.adminTab === 'orders') {
+        const q = (state.adminOrderSearch || '').toLowerCase().trim();
+        const statusFilter = state.adminOrderFilter || 'ALL';
+        const filteredOrders = state.orders.filter(o => {
+          const matchesStatus = statusFilter === 'ALL' || (o.status || '').toLowerCase().includes(statusFilter.toLowerCase());
+          if (!matchesStatus) return false;
+          if (!q) return true;
+          const itemsStr = (o.items || []).map(i => `${i.name} ${i.variant || ''}`).join(' ');
+          const haystack = `${o.id} ${o.customerName} ${o.email} ${o.phone} ${o.address} ${o.trackingNumber || ''} ${o.courier || ''} ${itemsStr}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+        const countConfirmed = state.orders.filter(o => (o.status || '').includes('Confirmed') || (o.status || '').includes('Packed')).length;
+        const countTransit = state.orders.filter(o => (o.status || '').includes('Dispatched') || (o.status || '').includes('Out for')).length;
+        const countDelivered = state.orders.filter(o => o.status === 'Delivered').length;
+        const countCancelled = state.orders.filter(o => o.status === 'Cancelled').length;
+
         tabContainer.innerHTML = `
-          <div class="bg-white p-6 rounded-2xl border border-burgundy/15 shadow-sm overflow-x-auto">
-            <h3 class="font-serif text-2xl text-charcoal mb-4">Client Orders & Dispatch Status</h3>
-            <table class="w-full text-left text-xs">
-              <thead>
-                <tr class="border-b border-burgundy/15 text-charcoal/60 uppercase">
-                  <th class="py-3">Order ID</th>
-                  <th class="py-3">Customer</th>
-                  <th class="py-3">Amount</th>
-                  <th class="py-3">Payment</th>
-                  <th class="py-3">Fulfillment Status</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-burgundy/10">
-                ${state.orders.map(o => `
-                  <tr>
-                    <td class="py-3.5 font-semibold text-burgundy">${escapeHTML(o.id)}<br/><span class="text-[10px] text-charcoal/50 font-normal">${escapeHTML(o.date)}</span></td>
-                    <td class="py-3.5">
-                      <p class="font-medium text-charcoal">${escapeHTML(o.customerName)}</p>
-                      <p class="text-[11px] text-charcoal/55">${escapeHTML(o.phone)} • ${escapeHTML(o.email)}</p>
-                    </td>
-                    <td class="py-3.5 font-semibold text-charcoal">${formatINR(o.total)}</td>
-                    <td class="py-3.5 text-charcoal/80">${escapeHTML(o.paymentMethod)}</td>
-                    <td class="py-3.5">
-                      <select onchange="adminUpdateOrderStatus('${escapeHTML(o.id)}', this.value)" class="px-3 py-1.5 bg-ivory border border-burgundy/20 rounded-xl text-xs text-charcoal">
-                        <option value="Confirmed – Preparing Velvet Gift Box" ${o.status.includes('Confirmed') ? 'selected' : ''}>Confirmed – Preparing Box</option>
-                        <option value="Dispatched via Air Express" ${o.status.includes('Dispatched') ? 'selected' : ''}>Dispatched via Air Express</option>
-                        <option value="Out for Delivery" ${o.status.includes('Out for') ? 'selected' : ''}>Out for Delivery</option>
-                        <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
-                      </select>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+          <div class="space-y-6">
+            <!-- Order Pipeline Summary -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+              <div class="bg-white p-4 rounded-2xl border border-burgundy/15 shadow-sm">
+                <p class="text-[10px] uppercase tracking-wider text-charcoal/55">Total Orders</p>
+                <p class="font-serif text-2xl text-burgundy font-semibold mt-0.5">${state.orders.length}</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-burgundy/15 shadow-sm">
+                <p class="text-[10px] uppercase tracking-wider text-charcoal/55">Preparing / Packed</p>
+                <p class="font-serif text-2xl text-amber-700 font-semibold mt-0.5">${countConfirmed}</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-burgundy/15 shadow-sm">
+                <p class="text-[10px] uppercase tracking-wider text-charcoal/55">In Transit</p>
+                <p class="font-serif text-2xl text-sky-700 font-semibold mt-0.5">${countTransit}</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-burgundy/15 shadow-sm">
+                <p class="text-[10px] uppercase tracking-wider text-charcoal/55">Delivered</p>
+                <p class="font-serif text-2xl text-emerald-700 font-semibold mt-0.5">${countDelivered}</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-burgundy/15 shadow-sm col-span-2 sm:col-span-1">
+                <p class="text-[10px] uppercase tracking-wider text-charcoal/55">Cancelled</p>
+                <p class="font-serif text-2xl text-red-700 font-semibold mt-0.5">${countCancelled}</p>
+              </div>
+            </div>
+
+            <!-- Search, Filter & Export Toolbar -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-burgundy/15 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+              <div class="flex flex-1 flex-col sm:flex-row gap-2.5">
+                <input
+                  type="search"
+                  id="adm-order-search"
+                  value="${escapeHTML(state.adminOrderSearch || '')}"
+                  oninput="state.adminOrderSearch = this.value; renderAdminOrdersTableOnly()"
+                  placeholder="Search Order ID, customer, phone, email, city, watch or tracking #..."
+                  class="flex-1 px-4 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-burgundy"
+                />
+                <select
+                  id="adm-order-filter"
+                  onchange="state.adminOrderFilter = this.value; renderAdminDashboard()"
+                  class="px-3.5 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-charcoal focus:outline-none focus:border-burgundy"
+                >
+                  <option value="ALL" ${statusFilter === 'ALL' ? 'selected' : ''}>All Statuses (${state.orders.length})</option>
+                  <option value="Confirmed" ${statusFilter === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                  <option value="Packed" ${statusFilter === 'Packed' ? 'selected' : ''}>Packed – Ready</option>
+                  <option value="Dispatched" ${statusFilter === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
+                  <option value="Out for" ${statusFilter === 'Out for' ? 'selected' : ''}>Out for Delivery</option>
+                  <option value="Delivered" ${statusFilter === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                  <option value="Cancelled" ${statusFilter === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                </select>
+              </div>
+              <button type="button" onclick="adminExportOrdersCsv()" class="px-4 py-2.5 bg-burgundy text-champagne font-semibold uppercase tracking-wider rounded-full hover:bg-darkwine transition whitespace-nowrap">
+                Export CSV (${filteredOrders.length})
+              </button>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="bg-white p-6 rounded-2xl border border-burgundy/15 shadow-sm overflow-x-auto">
+              <h3 class="font-serif text-2xl text-charcoal mb-4">Client Orders & Operations (${filteredOrders.length})</h3>
+              <div id="admin-orders-table-wrap">${buildAdminOrdersTableHTML(filteredOrders)}</div>
+            </div>
           </div>
         `;
       }
@@ -3000,7 +3106,7 @@
             </div>
 
             <div class="bg-white p-6 rounded-2xl border border-burgundy/15 shadow-sm space-y-4">
-              <h3 class="font-serif text-2xl text-charcoal">Boutique Privilege Coupons</h3>
+              <h3 class="font-serif text-2xl text-charcoal">Store Privilege Coupons</h3>
               <form onsubmit="adminAddCoupon(event)" class="flex gap-2 text-xs">
                 <input type="text" id="adm-cpn-code" required placeholder="CODE (e.g. LUXE25)" class="flex-1 px-3 py-2 bg-ivory border border-burgundy/20 rounded-xl text-charcoal placeholder:text-charcoal/40 uppercase" />
                 <input type="number" id="adm-cpn-pct" required min="1" max="50" placeholder="% Off" class="w-24 px-3 py-2 bg-ivory border border-burgundy/20 rounded-xl text-charcoal placeholder:text-charcoal/40" />
@@ -3050,11 +3156,11 @@
               </form>
             </div>
 
-            <!-- Exclusive Boutique Privilege Section Manager -->
+            <!-- Exclusive Watch Store Privilege Section Manager -->
             <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-burgundy/15 shadow-sm space-y-6">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-burgundy/10 pb-4">
                 <div>
-                  <h3 class="font-serif text-2xl text-charcoal">Exclusive Boutique Privilege Cards</h3>
+                  <h3 class="font-serif text-2xl text-charcoal">Exclusive Watch Store Privilege Cards</h3>
                   <p class="text-xs text-charcoal/60 mt-0.5">Add or remove the promotional privilege showcase section displayed on the storefront homepage.</p>
                 </div>
                 <button type="button" onclick="adminRestoreDefaultPrivilege()" class="px-4 py-2 border border-burgundy/30 text-burgundy text-xs uppercase tracking-wider rounded-full hover:bg-burgundy/5 transition self-start sm:self-auto">
@@ -3065,7 +3171,7 @@
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <form onsubmit="adminAddPrivilege(event)" class="lg:col-span-5 space-y-3 text-xs">
                   <p class="font-semibold uppercase tracking-wider text-burgundy">Add Privilege Section</p>
-                  <input type="text" id="adm-priv-badge" required value="EXCLUSIVE BOUTIQUE PRIVILEGE" placeholder="Eyebrow Badge *" class="w-full px-3.5 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-charcoal" />
+                  <input type="text" id="adm-priv-badge" required value="EXCLUSIVE WATCH STORE PRIVILEGE" placeholder="Eyebrow Badge *" class="w-full px-3.5 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-charcoal" />
                   <input type="text" id="adm-priv-title" required placeholder="Headline (e.g. Complimentary Velvet Travel Case...)" class="w-full px-3.5 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-charcoal" />
                   <textarea id="adm-priv-desc" rows="2" required placeholder="Offer Description *" class="w-full px-3.5 py-2.5 bg-ivory border border-burgundy/20 rounded-xl text-charcoal"></textarea>
                   <div class="grid grid-cols-2 gap-2">
@@ -3079,7 +3185,7 @@
                   <p class="text-xs font-semibold uppercase tracking-wider text-charcoal/70">Active Privilege Sections (${state.privileges.length})</p>
                   ${state.privileges.length === 0 ? `
                     <div class="p-6 rounded-2xl bg-ivory border border-burgundy/15 text-center text-xs text-charcoal/65">
-                      No Exclusive Boutique Privilege section is currently shown on the storefront. Use the form on the left to add one or click <strong>+ Restore Default Privilege</strong>.
+                      No Exclusive Watch Store Privilege section is currently shown on the storefront. Use the form on the left to add one or click <strong>+ Restore Default Privilege</strong>.
                     </div>
                   ` : state.privileges.map(p => `
                     <div class="p-4 rounded-2xl bg-ivory border border-burgundy/15 flex items-start justify-between gap-4 text-xs">
@@ -3471,7 +3577,7 @@
           warranty: '2 Years MIREYAAH Movement Warranty',
           description: document.getElementById('adm-w-desc').value.trim(),
           images: finalImages,
-          variants: ['Standard Boutique Edition'],
+          variants: ['Standard Edition'],
           createdAt: Date.now()
         };
 
@@ -3554,20 +3660,469 @@
       renderAdminDashboard();
     }
 
+    const ADMIN_ORDER_STATUS_OPTIONS = [
+      'Confirmed – Preparing Velvet Gift Box',
+      'Packed – Ready for Dispatch',
+      'Dispatched via Air Express',
+      'Out for Delivery',
+      'Delivered',
+      'Cancelled'
+    ];
+
+    function getOrderStatusBadgeClass(status) {
+      const s = String(status || '').toLowerCase();
+      if (s.includes('delivered')) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      if (s.includes('cancel')) return 'bg-red-100 text-red-800 border-red-200';
+      if (s.includes('dispatched') || s.includes('out for')) return 'bg-sky-100 text-sky-800 border-sky-200';
+      if (s.includes('packed')) return 'bg-purple-100 text-purple-800 border-purple-200';
+      return 'bg-amber-100 text-amber-900 border-amber-200';
+    }
+
+    function getFilteredAdminOrders() {
+      const q = (state.adminOrderSearch || '').toLowerCase().trim();
+      const statusFilter = state.adminOrderFilter || 'ALL';
+      return state.orders.filter(o => {
+        const matchesStatus = statusFilter === 'ALL' || (o.status || '').toLowerCase().includes(statusFilter.toLowerCase());
+        if (!matchesStatus) return false;
+        if (!q) return true;
+        const itemsStr = (o.items || []).map(i => `${i.name} ${i.variant || ''}`).join(' ');
+        const haystack = `${o.id} ${o.customerName} ${o.email} ${o.phone} ${o.address} ${o.trackingNumber || ''} ${o.courier || ''} ${itemsStr}`.toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderAdminOrdersTableOnly() {
+      const wrap = document.getElementById('admin-orders-table-wrap');
+      if (wrap) wrap.innerHTML = buildAdminOrdersTableHTML(getFilteredAdminOrders());
+    }
+
+    function buildAdminOrdersTableHTML(orders) {
+      if (!orders || orders.length === 0) {
+        return `<div class="py-10 text-center text-xs text-charcoal/60 bg-ivory rounded-2xl border border-burgundy/10">No orders match the current search or status filter.</div>`;
+      }
+      return `
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-burgundy/15 text-charcoal/60 uppercase">
+              <th class="py-3 pr-3">Order & Date</th>
+              <th class="py-3 pr-3">Customer & Contact</th>
+              <th class="py-3 pr-3">Timepieces</th>
+              <th class="py-3 pr-3">Total & Payment</th>
+              <th class="py-3 pr-3">Fulfillment Status</th>
+              <th class="py-3 text-right">Operations</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-burgundy/10">
+            ${orders.map(o => {
+              const items = Array.isArray(o.items) ? o.items : [];
+              const totalUnits = items.reduce((sum, i) => sum + Number(i.qty || 1), 0);
+              const firstItem = items[0] ? `${items[0].qty || 1}× ${items[0].name}` : 'No items';
+              const extraItems = items.length > 1 ? ` +${items.length - 1} more` : '';
+              const isConfirmDel = state.adminConfirmDeleteOrderId === o.id;
+              return `
+                <tr class="hover:bg-ivory/50 transition">
+                  <td class="py-3.5 pr-3 align-top">
+                    <button type="button" onclick="adminOpenOrderDetailModal('${escapeHTML(o.id)}')" class="font-bold text-burgundy hover:underline text-left">${escapeHTML(o.id)}</button>
+                    <p class="text-[10px] text-charcoal/55 mt-0.5">${escapeHTML(o.date || '')}</p>
+                    ${o.trackingNumber ? `<p class="text-[10px] text-sky-700 font-medium mt-0.5">AWB: ${escapeHTML(o.trackingNumber)}</p>` : ''}
+                  </td>
+                  <td class="py-3.5 pr-3 align-top">
+                    <p class="font-medium text-charcoal">${escapeHTML(o.customerName)}</p>
+                    <p class="text-[11px] text-charcoal/60">${escapeHTML(o.phone)}</p>
+                    <p class="text-[11px] text-charcoal/55">${escapeHTML(o.email)}</p>
+                  </td>
+                  <td class="py-3.5 pr-3 align-top max-w-[180px]">
+                    <p class="text-charcoal font-medium truncate">${escapeHTML(firstItem)}${escapeHTML(extraItems)}</p>
+                    <p class="text-[10px] text-charcoal/55 mt-0.5">${totalUnits} item${totalUnits === 1 ? '' : 's'}</p>
+                  </td>
+                  <td class="py-3.5 pr-3 align-top">
+                    <p class="font-semibold text-burgundy">${formatINR(o.total)}</p>
+                    <p class="text-[10px] text-charcoal/60 mt-0.5">${escapeHTML(o.paymentMethod || 'N/A')}</p>
+                  </td>
+                  <td class="py-3.5 pr-3 align-top">
+                    <select onchange="adminUpdateOrderStatus('${escapeHTML(o.id)}', this.value)" class="px-2.5 py-1.5 bg-ivory border border-burgundy/20 rounded-xl text-xs text-charcoal">
+                      ${ADMIN_ORDER_STATUS_OPTIONS.map(st => `<option value="${escapeHTML(st)}" ${o.status === st ? 'selected' : ''}>${escapeHTML(st)}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td class="py-3.5 text-right align-top whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" onclick="adminOpenOrderDetailModal('${escapeHTML(o.id)}')" class="px-3 py-1.5 bg-burgundy text-champagne font-medium rounded-lg hover:bg-darkwine transition">Details</button>
+                      ${isConfirmDel ? `
+                        <button type="button" onclick="adminConfirmDeleteOrder('${escapeHTML(o.id)}')" class="px-2.5 py-1.5 bg-red-700 text-white font-semibold rounded-lg hover:bg-red-800 transition">Confirm</button>
+                        <button type="button" onclick="state.adminConfirmDeleteOrderId=null; renderAdminOrdersTableOnly()" class="px-2 py-1.5 bg-ivory border border-burgundy/20 text-charcoal rounded-lg">No</button>
+                      ` : `
+                        <button type="button" onclick="state.adminConfirmDeleteOrderId='${escapeHTML(o.id)}'; renderAdminOrdersTableOnly()" class="px-2.5 py-1.5 bg-red-50 text-red-700 rounded-lg hover:bg-red-100 transition">Delete</button>
+                      `}
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
     async function adminUpdateOrderStatus(orderId, newStatus) {
       const ord = state.orders.find(o => o.id === orderId);
       if (ord) {
         ord.status = newStatus;
+        ord.updatedAt = new Date().toISOString();
         saveState();
         if (window.MireyaahBackend && state.firebaseUser) {
           try {
-            await window.MireyaahBackend.updateOrderStatus(orderId, newStatus);
+            await window.MireyaahBackend.updateOrder(orderId, { status: newStatus });
           } catch (err) {
             console.warn('Firestore order update error:', err?.code || err?.message);
           }
         }
         showToast(`Order ${orderId} updated to "${newStatus}".`);
+        if (state.adminTab === 'orders') renderAdminDashboard();
       }
+    }
+
+    function adminOpenOrderDetailModal(orderId) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) {
+        showToast('Order record not found.', 'error');
+        return;
+      }
+      state.adminActiveOrderId = orderId;
+      state.adminConfirmDeleteOrderId = null;
+      const body = document.getElementById('admin-order-modal-body');
+      const items = Array.isArray(ord.items) ? ord.items : [];
+      const waDigits = String(ord.phone || '').replace(/[^\d]/g, '');
+      const waPhone = waDigits.length === 10 ? `91${waDigits}` : waDigits;
+      const waMsg = encodeURIComponent(`Hello ${ord.customerName}, regarding your MIREYAAH order ${ord.id} (Status: ${ord.status}${ord.trackingNumber ? `, Tracking: ${ord.trackingNumber}` : ''}).`);
+
+      body.innerHTML = `
+        <div class="space-y-6 pr-2">
+          <!-- Modal Header -->
+          <div class="border-b border-burgundy/15 pb-4 flex flex-wrap items-start justify-between gap-3 pr-8">
+            <div>
+              <span class="text-[10px] tracking-[0.25em] uppercase text-burgundy font-semibold">COMPLETE ORDER RECORD</span>
+              <h3 class="font-serif text-3xl text-charcoal mt-0.5">${escapeHTML(ord.id)}</h3>
+              <p class="text-xs text-charcoal/65 mt-0.5">Placed on ${escapeHTML(ord.date || 'N/A')} • ${ord.userId ? `Registered Client (${escapeHTML(ord.userId.slice(0, 8))}…)` : 'Guest Checkout'}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full border text-xs font-semibold ${getOrderStatusBadgeClass(ord.status)}">${escapeHTML(ord.status)}</span>
+          </div>
+
+          <!-- Customer & Shipping Details -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-ivory border border-burgundy/15 space-y-2">
+              <p class="text-[10px] uppercase tracking-widest text-burgundy font-semibold">Customer Details</p>
+              <p class="text-sm font-serif text-charcoal font-semibold">${escapeHTML(ord.customerName)}</p>
+              <p>
+                <span class="text-charcoal/60">Phone:</span>
+                <a href="tel:${escapeHTML(ord.phone)}" class="text-burgundy font-medium hover:underline">${escapeHTML(ord.phone)}</a>
+              </p>
+              <p>
+                <span class="text-charcoal/60">Email:</span>
+                <a href="mailto:${escapeHTML(ord.email)}" class="text-burgundy font-medium hover:underline">${escapeHTML(ord.email)}</a>
+              </p>
+              <div class="pt-1 flex flex-wrap gap-2">
+                ${waPhone ? `<a href="https://wa.me/${escapeHTML(waPhone)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-emerald-700 text-white rounded-full text-[11px] font-medium hover:bg-emerald-800 transition">WhatsApp Customer</a>` : ''}
+                <button type="button" onclick="adminCopyOrderSummary('${escapeHTML(ord.id)}')" class="px-3 py-1.5 bg-white border border-burgundy/25 text-burgundy rounded-full text-[11px] font-medium hover:bg-burgundy/5 transition">Copy Details</button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-ivory border border-burgundy/15 space-y-2">
+              <p class="text-[10px] uppercase tracking-widest text-burgundy font-semibold">Shipping Address & Payment</p>
+              <p class="text-charcoal leading-relaxed">${escapeHTML(ord.address)}</p>
+              <div class="pt-1 border-t border-burgundy/10 space-y-1">
+                <p><span class="text-charcoal/60">Payment Mode:</span> <strong class="text-charcoal">${escapeHTML(ord.paymentMethod || 'N/A')}</strong></p>
+                <p><span class="text-charcoal/60">Payable Total:</span> <strong class="text-burgundy text-sm">${formatINR(ord.total)}</strong></p>
+                ${ord.stockRestored ? `<p class="text-[11px] text-red-700 font-medium">Inventory stock restored upon cancellation.</p>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Ordered Timepieces Breakdown -->
+          <div class="space-y-2.5">
+            <p class="text-[11px] uppercase tracking-widest text-burgundy font-semibold">Ordered Timepieces (${items.length})</p>
+            <div class="divide-y divide-burgundy/10 bg-ivory rounded-2xl border border-burgundy/15 px-4">
+              ${items.map(item => {
+                const watchMatch = state.watches.find(w => w.id === item.id || w.name === item.name);
+                const imgUrl = item.image || watchMatch?.images?.[0] || '';
+                const itemSku = item.sku || watchMatch?.sku || '';
+                const lineTotal = Number(item.price || 0) * Number(item.qty || 1);
+                return `
+                  <div class="py-3 flex items-center justify-between gap-3 text-xs">
+                    <div class="flex items-center gap-3 min-w-0">
+                      ${imgUrl ? `<img src="${escapeHTML(imgUrl)}" onerror="applyFallbackImage(this, '${escapeHTML(item.name)}')" class="w-12 h-12 rounded-xl object-cover border border-burgundy/15 shrink-0 bg-white" />` : `<div class="w-12 h-12 rounded-xl bg-burgundy text-champagne flex items-center justify-center font-serif text-sm shrink-0">M</div>`}
+                      <div class="min-w-0">
+                        <p class="font-semibold text-charcoal truncate">${escapeHTML(item.name)}</p>
+                        <p class="text-[11px] text-charcoal/60">${escapeHTML(item.variant || 'Standard')} ${itemSku ? `• ${escapeHTML(itemSku)}` : ''}</p>
+                        <p class="text-[11px] text-charcoal/65">${formatINR(item.price)} × ${Number(item.qty || 1)}</p>
+                      </div>
+                    </div>
+                    <span class="font-semibold text-burgundy shrink-0">${formatINR(lineTotal)}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Fulfillment & Operations Editor -->
+          <form onsubmit="adminSaveOrderOperations(event, '${escapeHTML(ord.id)}')" class="p-5 rounded-2xl bg-ivory/70 border border-burgundy/20 space-y-3 text-xs">
+            <p class="text-[11px] uppercase tracking-widest text-burgundy font-semibold">Fulfillment & Dispatch Operations</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-charcoal/65 uppercase mb-1">Fulfillment Status</label>
+                <select id="adm-ord-status" class="w-full px-3.5 py-2.5 bg-white border border-burgundy/20 rounded-xl text-charcoal">
+                  ${ADMIN_ORDER_STATUS_OPTIONS.map(st => `<option value="${escapeHTML(st)}" ${ord.status === st ? 'selected' : ''}>${escapeHTML(st)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-charcoal/65 uppercase mb-1">Payment Status / Mode</label>
+                <input type="text" id="adm-ord-pay" value="${escapeHTML(ord.paymentMethod || '')}" placeholder="e.g. Cash on Delivery (Collected)" class="w-full px-3.5 py-2.5 bg-white border border-burgundy/20 rounded-xl text-charcoal" />
+              </div>
+              <div>
+                <label class="block text-charcoal/65 uppercase mb-1">Courier Partner</label>
+                <input type="text" id="adm-ord-courier" value="${escapeHTML(ord.courier || '')}" placeholder="e.g. BlueDart Air Express / Delhivery" class="w-full px-3.5 py-2.5 bg-white border border-burgundy/20 rounded-xl text-charcoal" />
+              </div>
+              <div>
+                <label class="block text-charcoal/65 uppercase mb-1">Tracking Number / AWB</label>
+                <input type="text" id="adm-ord-awb" value="${escapeHTML(ord.trackingNumber || '')}" placeholder="Enter Courier AWB / Tracking ID" class="w-full px-3.5 py-2.5 bg-white border border-burgundy/20 rounded-xl text-charcoal uppercase" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-charcoal/65 uppercase mb-1">Internal Dispatch Notes</label>
+              <textarea id="adm-ord-notes" rows="2" placeholder="Gift wrap instructions, call verification, delivery remarks..." class="w-full px-3.5 py-2 bg-white border border-burgundy/20 rounded-xl text-charcoal">${escapeHTML(ord.adminNotes || '')}</textarea>
+            </div>
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="adminPrintOrderInvoice('${escapeHTML(ord.id)}')" class="px-4 py-2 border border-burgundy/30 bg-white text-burgundy font-medium uppercase tracking-wider rounded-full hover:bg-burgundy/5 transition">Print Packing Slip</button>
+                ${ord.status !== 'Cancelled' ? `<button type="button" onclick="adminCancelAndRestockOrder('${escapeHTML(ord.id)}')" class="px-4 py-2 border border-amber-300 bg-amber-50 text-amber-900 font-medium uppercase tracking-wider rounded-full hover:bg-amber-100 transition">Cancel & Restock</button>` : ''}
+                <button type="button" onclick="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')" class="px-4 py-2 border border-red-300 bg-red-50 text-red-700 font-medium uppercase tracking-wider rounded-full hover:bg-red-100 transition">Delete Order</button>
+                <span class="hidden inline-flex items-center gap-1.5">
+                  <button type="button" onclick="adminConfirmDeleteOrder('${escapeHTML(ord.id)}')" class="px-4 py-2 bg-red-700 text-white font-semibold uppercase tracking-wider rounded-full hover:bg-red-800 transition">Confirm Delete</button>
+                  <button type="button" onclick="this.parentElement.classList.add('hidden'); this.parentElement.previousElementSibling.classList.remove('hidden')" class="px-3 py-2 border border-burgundy/25 bg-white text-charcoal uppercase tracking-wider rounded-full">Cancel</button>
+                </span>
+              </div>
+              <button type="submit" class="px-6 py-2.5 bg-burgundy text-champagne font-semibold uppercase tracking-widest rounded-full hover:bg-darkwine transition shadow">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      document.getElementById('admin-order-modal').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function adminCloseOrderDetailModal() {
+      document.getElementById('admin-order-modal').classList.add('hidden');
+      state.adminActiveOrderId = null;
+    }
+
+    async function adminSaveOrderOperations(e, orderId) {
+      e.preventDefault();
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      const updates = {
+        status: document.getElementById('adm-ord-status').value,
+        paymentMethod: document.getElementById('adm-ord-pay').value.trim(),
+        courier: document.getElementById('adm-ord-courier').value.trim(),
+        trackingNumber: document.getElementById('adm-ord-awb').value.trim().toUpperCase(),
+        adminNotes: document.getElementById('adm-ord-notes').value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+      Object.assign(ord, updates);
+      saveState();
+      if (window.MireyaahBackend && state.firebaseUser) {
+        try {
+          await window.MireyaahBackend.updateOrder(orderId, updates);
+        } catch (err) {
+          console.warn('Firestore order operations save error:', err?.code || err?.message);
+        }
+      }
+      showToast(`Order ${orderId} operations saved.`);
+      renderAdminDashboard();
+      adminOpenOrderDetailModal(orderId);
+    }
+
+    async function adminCancelAndRestockOrder(orderId) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = 'Cancelled';
+      ord.updatedAt = new Date().toISOString();
+
+      if (!ord.stockRestored && Array.isArray(ord.items)) {
+        for (const item of ord.items) {
+          const watch = state.watches.find(w => w.id === item.id || w.name === item.name);
+          if (watch) {
+            watch.stock = Number(watch.stock || 0) + Number(item.qty || 1);
+            if (window.MireyaahBackend && state.firebaseUser) {
+              await window.MireyaahBackend.updateWatchStock(watch.id, watch.stock).catch(() => {});
+            }
+          }
+        }
+        ord.stockRestored = true;
+      }
+
+      saveState();
+      if (window.MireyaahBackend && state.firebaseUser) {
+        try {
+          await window.MireyaahBackend.updateOrder(orderId, {
+            status: 'Cancelled',
+            stockRestored: Boolean(ord.stockRestored),
+            updatedAt: ord.updatedAt
+          });
+        } catch (err) {
+          console.warn('Firestore cancel order error:', err?.code || err?.message);
+        }
+      }
+      showToast(`Order ${orderId} cancelled and inventory restored.`);
+      renderAdminDashboard();
+      adminOpenOrderDetailModal(orderId);
+    }
+
+    async function adminConfirmDeleteOrder(orderId) {
+      state.orders = state.orders.filter(o => o.id !== orderId);
+      state.adminConfirmDeleteOrderId = null;
+      saveState();
+      if (window.MireyaahBackend && state.firebaseUser) {
+        try {
+          await window.MireyaahBackend.deleteOrder(orderId);
+        } catch (err) {
+          console.warn('Firestore delete order error:', err?.code || err?.message);
+        }
+      }
+      if (state.adminActiveOrderId === orderId) adminCloseOrderDetailModal();
+      showToast(`Order ${orderId} deleted.`);
+      renderAdminDashboard();
+    }
+
+    function adminCopyOrderSummary(orderId) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      const itemsText = (ord.items || []).map(i => `${i.qty || 1}x ${i.name} (${i.variant || 'Standard'}) - ${formatINR(i.price)}`).join('\n');
+      const summary = [
+        `MIREYAAH ORDER: ${ord.id}`,
+        `Date: ${ord.date || ''}`,
+        `Status: ${ord.status}`,
+        `Customer: ${ord.customerName}`,
+        `Phone: ${ord.phone}`,
+        `Email: ${ord.email}`,
+        `Address: ${ord.address}`,
+        `Payment: ${ord.paymentMethod}`,
+        ord.courier ? `Courier: ${ord.courier}` : '',
+        ord.trackingNumber ? `Tracking: ${ord.trackingNumber}` : '',
+        `Items:\n${itemsText}`,
+        `Total: ${formatINR(ord.total)}`
+      ].filter(Boolean).join('\n');
+
+      const temp = document.createElement('textarea');
+      temp.value = summary;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Order ${orderId} summary copied.`);
+      } catch (err) {
+        showToast('Could not copy summary.', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function adminPrintOrderInvoice(orderId) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      const win = window.open('', '_blank', 'width=820,height=900');
+      if (!win) {
+        showToast('Pop-up blocked. Allow pop-ups to print the packing slip.', 'error');
+        return;
+      }
+      const itemsRows = (ord.items || []).map(i => `
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #e5d8d0;">${escapeHTML(i.name)}<br><small style="color:#666;">${escapeHTML(i.variant || 'Standard')}</small></td>
+          <td style="padding:10px;border-bottom:1px solid #e5d8d0;text-align:center;">${Number(i.qty || 1)}</td>
+          <td style="padding:10px;border-bottom:1px solid #e5d8d0;text-align:right;">${formatINR(i.price)}</td>
+          <td style="padding:10px;border-bottom:1px solid #e5d8d0;text-align:right;font-weight:600;">${formatINR(Number(i.price || 0) * Number(i.qty || 1))}</td>
+        </tr>
+      `).join('');
+      win.document.open();
+      win.document.close();
+      win.document.title = `MIREYAAH Packing Slip - ${ord.id}`;
+      win.document.body.setAttribute('style', 'font-family:Georgia,serif;color:#1F1215;padding:36px;max-width:740px;margin:0 auto;');
+      win.document.body.innerHTML = `
+        <div style="border-bottom:2px solid #420413;padding-bottom:16px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <h1 style="margin:0;color:#420413;letter-spacing:4px;">MIREYAAH</h1>
+            <p style="margin:4px 0 0;font-size:12px;color:#666;letter-spacing:2px;">TIMELESS ELEGANCE • DISPATCH SLIP</p>
+          </div>
+          <div style="text-align:right;font-size:12px;">
+            <p style="margin:0;"><strong>Order ID:</strong> ${escapeHTML(ord.id)}</p>
+            <p style="margin:4px 0 0;"><strong>Date:</strong> ${escapeHTML(ord.date || '')}</p>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:24px;font-size:13px;margin-bottom:24px;">
+          <div style="flex:1;">
+            <p style="margin:0 0 6px;font-size:11px;text-transform:uppercase;color:#420413;letter-spacing:1.5px;"><strong>Ship To</strong></p>
+            <p style="margin:0;"><strong>${escapeHTML(ord.customerName)}</strong></p>
+            <p style="margin:4px 0 0;">${escapeHTML(ord.address)}</p>
+            <p style="margin:4px 0 0;">${escapeHTML(ord.phone)} • ${escapeHTML(ord.email)}</p>
+          </div>
+          <div style="min-width:200px;">
+            <p style="margin:0 0 6px;font-size:11px;text-transform:uppercase;color:#420413;letter-spacing:1.5px;"><strong>Dispatch Summary</strong></p>
+            <p style="margin:0;"><strong>Status:</strong> ${escapeHTML(ord.status)}</p>
+            <p style="margin:4px 0 0;"><strong>Payment:</strong> ${escapeHTML(ord.paymentMethod || '')}</p>
+            ${ord.courier ? `<p style="margin:4px 0 0;"><strong>Courier:</strong> ${escapeHTML(ord.courier)}</p>` : ''}
+            ${ord.trackingNumber ? `<p style="margin:4px 0 0;"><strong>Tracking:</strong> ${escapeHTML(ord.trackingNumber)}</p>` : ''}
+          </div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px;">
+          <thead>
+            <tr style="background:#FAF6F2;color:#420413;text-align:left;">
+              <th style="padding:10px;border-bottom:2px solid #420413;">Timepiece</th>
+              <th style="padding:10px;border-bottom:2px solid #420413;text-align:center;">Qty</th>
+              <th style="padding:10px;border-bottom:2px solid #420413;text-align:right;">Price</th>
+              <th style="padding:10px;border-bottom:2px solid #420413;text-align:right;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>${itemsRows}</tbody>
+        </table>
+        <div style="text-align:right;font-size:18px;color:#420413;font-weight:bold;">Payable Total: ${formatINR(ord.total)}</div>
+        <p style="margin-top:36px;font-size:11px;color:#777;border-top:1px solid #e5d8d0;padding-top:12px;">Thank you for choosing MIREYAAH Luxury Women's Wristwatches. Includes 2-Year International Movement Warranty.</p>
+      `;
+      win.focus();
+      win.print();
+    }
+
+    function adminExportOrdersCsv() {
+      const orders = getFilteredAdminOrders();
+      if (!orders.length) {
+        showToast('No orders available to export.', 'error');
+        return;
+      }
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const header = ['Order ID', 'Date', 'Customer Name', 'Phone', 'Email', 'Address', 'Items', 'Total (INR)', 'Payment Method', 'Status', 'Courier', 'Tracking Number', 'Notes'];
+      const rows = orders.map(o => [
+        o.id,
+        o.date || '',
+        o.customerName,
+        o.phone,
+        o.email,
+        o.address,
+        (o.items || []).map(i => `${i.qty || 1}x ${i.name} (${i.variant || ''})`).join('; '),
+        o.total,
+        o.paymentMethod,
+        o.status,
+        o.courier || '',
+        o.trackingNumber || '',
+        o.adminNotes || ''
+      ].map(esc).join(','));
+      const csv = [header.map(esc).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mireyaah-orders-${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${orders.length} order(s) to CSV.`);
     }
 
     function adminSaveAnnouncementOnly(e) {
@@ -3652,7 +4207,7 @@
       state.privileges.push(newPriv);
       saveState();
       syncSettingsToCloud({ privileges: state.privileges });
-      showToast('Exclusive Boutique Privilege section added to storefront.');
+      showToast('Exclusive Watch Store Privilege section added to storefront.');
       renderAdminDashboard();
     }
 
@@ -3660,7 +4215,7 @@
       state.privileges = state.privileges.filter(p => p.id !== id);
       saveState();
       syncSettingsToCloud({ privileges: state.privileges });
-      showToast('Exclusive Boutique Privilege section removed from storefront.');
+      showToast('Exclusive Watch Store Privilege section removed from storefront.');
       renderAdminDashboard();
     }
 
@@ -3670,7 +4225,7 @@
         state.privileges.unshift({ ...def });
         saveState();
         syncSettingsToCloud({ privileges: state.privileges });
-        showToast('Default Exclusive Boutique Privilege restored.');
+        showToast('Default Exclusive Watch Store Privilege restored.');
         renderAdminDashboard();
       } else {
         showToast('Default privilege card is already active.');
@@ -4080,7 +4635,7 @@
         ord = state.orders.find(o => o.id.toUpperCase() === id);
       }
       if (!ord) {
-        box.innerHTML = `<p class="text-red-700 text-xs">No boutique dispatch record found for <strong>${escapeHTML(id)}</strong>.</p>`;
+        box.innerHTML = `<p class="text-red-700 text-xs">No watch store dispatch record found for <strong>${escapeHTML(id)}</strong>.</p>`;
         return;
       }
       box.innerHTML = `
@@ -4092,6 +4647,7 @@
           <p class="text-xs text-charcoal/75"><strong class="text-burgundy">Recipient:</strong> ${escapeHTML(ord.customerName)}</p>
           <p class="text-xs text-charcoal/75"><strong class="text-burgundy">Destination:</strong> ${escapeHTML(ord.address)}</p>
           <p class="text-xs text-charcoal/75"><strong class="text-burgundy">Order Value:</strong> ${formatINR(ord.total)}</p>
+          ${ord.courier || ord.trackingNumber ? `<p class="text-xs text-charcoal/75"><strong class="text-burgundy">Courier & Tracking:</strong> ${escapeHTML(ord.courier || 'Air Express')}${ord.trackingNumber ? ` • ${escapeHTML(ord.trackingNumber)}` : ''}</p>` : ''}
         </div>
       `;
     }
@@ -4130,7 +4686,9 @@
     // =========================================================================
     // INITIALIZE APPLICATION, HIDDEN ADMIN ROUTE & CROSS-TAB SYNC
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    function runStorefrontStartup() {
+      if (window.__storefrontStarted) return;
+      window.__storefrontStarted = true;
       try {
         refreshIcons();
         updateHeaderBadges();
@@ -4142,19 +4700,22 @@
       } finally {
         const bar = document.getElementById('preloader-bar');
         const loader = document.getElementById('luxury-preloader');
-        requestAnimationFrame(() => {
-          if (bar) bar.style.width = '100%';
-        });
+        setTimeout(() => { if (bar) bar.style.width = '100%'; }, 100);
         setTimeout(() => {
           if (loader) {
             loader.style.pointerEvents = 'none';
             loader.style.opacity = '0';
-            setTimeout(() => loader.remove(), 260);
+            setTimeout(() => loader.remove(), 700);
           }
-        }, 120);
+        }, 950);
       }
-    });
-    window.addEventListener('load', refreshIcons);
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', runStorefrontStartup);
+    } else {
+      runStorefrontStartup();
+    }
 
     // Secret keyboard shortcut (Ctrl + Alt + A), hash route (#admin) & 10-tap header trigger for Admin access
     window.addEventListener('hashchange', checkAdminRoute);
@@ -4350,6 +4911,8 @@
           }
           if (data.socials && typeof data.socials === 'object') {
             const nextSocials = { ...state.socials, ...data.socials };
+            if (nextSocials.instagram === 'https://instagram.com/mireyaahwatches') nextSocials.instagram = DEFAULT_SOCIALS.instagram;
+            if (nextSocials.whatsapp === 'https://wa.me/919800000000') nextSocials.whatsapp = DEFAULT_SOCIALS.whatsapp;
             if (JSON.stringify(nextSocials) !== JSON.stringify(state.socials)) {
               state.socials = nextSocials;
               changed = true;
@@ -4579,6 +5142,14 @@
 
       async updateOrderStatus(orderId, status) {
         await updateDoc(doc(db, 'orders', orderId), { status });
+      },
+
+      async updateOrder(orderId, updates) {
+        await updateDoc(doc(db, 'orders', orderId), updates);
+      },
+
+      async deleteOrder(orderId) {
+        await deleteDoc(doc(db, 'orders', orderId));
       },
 
       async saveReview(review) {
