@@ -1,0 +1,79 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only explicitly allowlisted UIDs in /admins/{uid} or users with custom claim admin==true
+    // Prevents arbitrary Firebase Auth signups from gaining admin privileges
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.uid == '2HlFntnsykaRaAtHu1evwJMuRrF3' ||
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Server-managed admin allowlist; clients can only read their own record
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Publicly readable storefront catalogue; only verified admins can create/delete/edit
+    // Guest checkout may only decrement stock on an existing watch
+    match /watches/{watchId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock']) &&
+        request.resource.data.stock is int &&
+        request.resource.data.stock >= 0 &&
+        request.resource.data.stock < resource.data.stock
+      );
+    }
+
+    // Storefront settings (categories, coupons, campaign banners)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Verified client reviews
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Customer profiles: only the signed-in owner (or an Admin) can read/write
+    match /customers/{uid} {
+      allow read, write: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+    }
+
+    // Client orders: guests can place validated orders and track by exact order ID;
+    // signed-in customers can list their own orders; listing all orders or updating fulfillment requires Admin
+    match /orders/{orderId} {
+      allow get: if true;
+      allow list: if isAdmin() || (request.auth != null && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasAll(['id', 'customerName', 'email', 'phone', 'address', 'items', 'total', 'status']) &&
+        request.resource.data.id == orderId &&
+        request.resource.data.customerName is string &&
+        request.resource.data.customerName.size() >= 2 &&
+        request.resource.data.email is string &&
+        request.resource.data.total is number &&
+        request.resource.data.total > 0 &&
+        request.resource.data.total <= 5000000 &&
+        request.resource.data.items is list &&
+        request.resource.data.items.size() > 0 &&
+        request.resource.data.status == 'Confirmed – Preparing Velvet Gift Box' &&
+        (!('userId' in request.resource.data) || (request.auth != null && request.resource.data.userId == request.auth.uid));
+    }
+
+    // Private Salon newsletter subscriptions
+    match /newsletter/{subscriberId} {
+      allow create, update: if request.resource.data.email is string &&
+        request.resource.data.email.size() > 4 &&
+        request.resource.data.email.size() <= 254;
+      allow read, delete: if isAdmin();
+    }
+  }
+}
